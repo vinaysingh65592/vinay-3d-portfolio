@@ -1,67 +1,34 @@
-# Vinay Singh — Open-World 3D Game Portfolio (v2 Modular)
+# Vinay Singh — Open-World 3D Driving Portfolio
 
-An interactive, modular **Three.js (r128)** open-world 3D developer portfolio designed for **zero-build instant deployment on Vercel**. Every `git push` triggers Vercel to deploy automatically—no local bundler or heavy GPU build needed.
+A playful, **Bruno Simon–inspired** low-poly interactive 3D driving portfolio built with **Three.js (r128)** and pure zero-build ES modules—designed for instant automatic deployment on **Vercel** on every `git push`.
 
-## What Was Upgraded
+> The previous hover-mech cyber-shooter build is preserved safely in Git history under tag `v1-cyber-mech`.
 
-- **Clean ES-Module Architecture** — separated into `config/`, `utils/`, `audio/`, `engine/`, and `ui/` modules with hand-crafted CSS (no Tailwind CDN runtime overhead).
-- **Accurate Dual Cannon Beams** — laser origins transform with the mech's actual facing (`localToWorld`), firing cleanly from the shoulder cannons in any 360° direction.
-- **Live 3D Theme Sync** — changing colors in the Admin CMS immediately updates both the HUD CSS variables *and* the 3D scene (`background`, `fog`, lights, grid, roads, mech visor, thruster ring, and starfield).
-- **XSS-Safe Rendering** — all profile, skills, projects, timeline, and contact fields pass through strict HTML/attribute escaping and URL sanitization (`http:`, `https:`, `mailto:`).
-- **Performance & Memory Safety** — shared geometries/materials for debris, enemy projectiles, and shockwaves; explicit `.dispose()` on per-shot laser buffers; persistent threat indicator DOM nodes (zero per-frame `innerHTML` churn); resize-cached 3D artifact viewer.
-- **Rock-Solid State & Controls** — cancellable wave respawn timer, `pointerlockchange` sync, `blur`/`visibilitychange` input reset, deep-merged `localStorage` persistence, and graceful WebGL fallback.
-- **New Features** — full CRUD Admin CMS (add/edit/delete projects, timeline items, skills, and stats + Inbox tab for contact messages), JSON file download/upload & Clipboard API export, mobile virtual joystick, auto-regenerating shield, walk-over loot collection, skyscraper procedural window lighting, mech hover/tilt physics, and `1–6` quick-district hotkeys.
+## Features
+
+- **Sunlit Low-Poly Toy Diorama Island** — lush island plateau, sandy beach rim, turquoise ocean, floating clouds, pine trees, cobblestone roads, stunt ramps, and warm **Day / Sunset / Night** lighting presets (with real car headlights at night!).
+- **Custom Arcade RC-Car Physics (Zero External Physics CDN Risk)** — front-wheel steering, acceleration/reverse/braking, drifting, suspension pitch & roll, swaying RC antenna, jump/hop (`Space`), ramp launches, **Shift Turbo Boost** flames, and soft grounded shadows.
+- **Physical Knockable Props** — smash through giant `VINAY SINGH` wooden/painted welcome blocks, knock down the 10-pin **Bowling Alley** (with strike detection!), bounce the giant soccer/beach ball, topple colorful brick pyramids & traffic cones, and reset everything anytime with `Reset Props`.
+- **Interactive Districts & Project Billboards** — drive onto glowing ground trigger pads (or click billboards / press `1–5`) to explore **About Garage**, **Projects Deck** (all 4 real projects with live 3D holographic previews), **Skills & Bowling**, **Timeline Tower**, and **Contact Lighthouse** (saved local Inbox + `mailto:` fallback).
+- **Hidden Collectible Stars** — hunt all 6 golden stars scattered around the island and off the stunt ramps!
+- **Multi-Input Support** — Keyboard (`WASD`/Arrows, `Shift`, `Space`, `H` horn, `R` respawn, `1–5` teleport, `M` map), **Mobile Touch Joystick + Buttons**, and **Gamepad API** (Xbox/PlayStation controllers).
+- **Live Admin CMS** — full CRUD editor persisted in `localStorage` (edit car paint/accent theme, profile, stats, skills, projects, timeline, contact links, read Contact Inbox, download/upload/copy JSON), all XSS-escaped.
+- **Zero-Build Vercel Deployment** — `vercel.json` serves static ES modules directly; no local bundler or GPU build needed.
 
 ## Controls
 
-| Action | Keys / Input |
+| Action | Input |
 | --- | --- |
-| Move | `WASD` (hold `Shift` to boost, `Space` to jump) / Mobile joystick |
-| Rotate 360° | Edge-pan, `←`/`→`, `J`/`L`, `,`/`.`, Right/Middle-drag, `Alt`+Move, HUD buttons |
-| Quick-Turn 180° | `R` |
-| Free 360° Mouse-Look | `V` |
-| Fire / Open Landmark | Left Click, Hold, or `F` |
-| Nova Shockwave | `Q` |
-| Inspect Nearby District | `E` (or press `1–6` to jump directly) |
-| Map / Fast Travel | `M` |
-| Admin CMS | Top-right `ADMIN` button |
+| Drive & Steer | `WASD` or `Arrow Keys` / Touch Joystick / Gamepad Left Stick |
+| Turbo Boost | `Shift` / `B` button |
+| Jump / Hop | `Space` / `A` button |
+| Car Horn | `H` |
+| Open Active District | `E` / `Enter` or tap the prompt pill / click any billboard |
+| Respawn Car | `R` |
+| Reset Knockable Props | `X` or `PROPS` button |
+| Quick Travel to District | `1–5` or `M` (Map) |
 
-## Auto-Deploy to Vercel via Git
+## Live Deployment
 
-1. Create a new repository on GitHub (empty, no README needed).
-2. From this folder, push to GitHub:
-   ```powershell
-   git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
-   git branch -M main
-   git push -u origin main
-   ```
-3. Go to [vercel.com/new](https://vercel.com/new), import the GitHub repository, and keep the defaults (`vercel.json` already sets `framework: null` and `outputDirectory: "."`).
-4. Click **Deploy**. Every future `git push` to `main` automatically builds and deploys a live preview/production URL on Vercel.
-
-## Project Layout
-
-```text
-vinay-3d-portfolio/
-├── index.html
-├── vercel.json
-├── .gitignore
-├── README.md
-└── src/
-    ├── styles.css
-    ├── main.js
-    ├── config/
-    │   └── defaultData.js
-    ├── utils/
-    │   ├── dom.js
-    │   └── storage.js
-    ├── audio/
-    │   └── sfx.js
-    ├── engine/
-    │   ├── world.js
-    │   ├── combat.js
-    │   └── artifactViewer.js
-    └── ui/
-        ├── hud.js
-        ├── inspectModal.js
-        └── adminPanel.js
-```
+- Production: **https://vinay-3d-portfolio-bay.vercel.app**
+- Auto-deploy: every `git push` to `main` triggers an instant Vercel production deployment.

@@ -39,19 +39,16 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
 
         if (activeTab === 'theme') {
             bodyEl.innerHTML = `
-                <label class="field-lbl">Background Color
-                    <input id="adm-bg" type="color" value="${escapeHtml(data.theme.bg)}" class="color-input">
-                </label>
-                <label class="field-lbl">Primary Neon Accent (HUD + 3D Scene)
+                <label class="field-lbl">Car Paint & Primary Accent
                     <input id="adm-prim" type="color" value="${escapeHtml(data.theme.primary)}" class="color-input">
                 </label>
-                <label class="field-lbl">Secondary Neon Accent
+                <label class="field-lbl">Secondary Accent
                     <input id="adm-sec" type="color" value="${escapeHtml(data.theme.secondary)}" class="color-input">
                 </label>
                 <label class="field-lbl">Emerald Accent
                     <input id="adm-em" type="color" value="${escapeHtml(data.theme.emerald)}" class="color-input">
                 </label>
-                <p class="hint-text">Changes immediately sync to both the CSS HUD and the live 3D metropolis lighting, grid, sky halo, and hover-mech visor.</p>`;
+                <p class="hint-text">Repaint your RC Jeep and accent UI live! Use the Day / Sunset / Night toggle in the top bar to switch sky &amp; headlight lighting.</p>`;
 
             const bindColor = (id, key) => {
                 bodyEl.querySelector(id).oninput = (e) => {
@@ -59,7 +56,6 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                     commit(data);
                 };
             };
-            bindColor('#adm-bg', 'bg');
             bindColor('#adm-prim', 'primary');
             bindColor('#adm-sec', 'secondary');
             bindColor('#adm-em', 'emerald');
@@ -118,6 +114,7 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
         } else if (activeTab === 'projects') {
             const shapes = ['cubes', 'ring', 'helix', 'orbital', 'hero'];
             bodyEl.innerHTML = `
+                <p class="hint-text">The first 4 projects automatically repaint the physical 3D billboards on the island deck.</p>
                 <button type="button" id="adm-add-proj" class="btn-secondary-full">+ ADD PROJECT</button>
                 <div class="stack-list">
                     ${data.projects.map((pr, i) => `
@@ -144,7 +141,8 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                     tech: ['JavaScript'],
                     summary: 'Describe what this project solves and how you built it.',
                     highlights: [],
-                    artifact: 'cubes'
+                    artifact: 'cubes',
+                    color: '#0ea5e9'
                 });
                 commit(data, true);
             };
@@ -213,7 +211,7 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
         } else if (activeTab === 'inbox') {
             const msgs = loadInboxMessages();
             bodyEl.innerHTML = msgs.length === 0
-                ? `<p class="hint-text">No contact messages logged yet. Submit the form inside the Contact Station landmark to test.</p>`
+                ? `<p class="hint-text">No messages yet. Drive to the Contact Lighthouse to submit a test note.</p>`
                 : `<button type="button" id="adm-clear-inbox" class="btn-danger-full">CLEAR INBOX (${msgs.length})</button>
                    <div class="stack-list">
                        ${msgs.map(m => `
@@ -230,7 +228,7 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
             if (clearBtn) {
                 clearBtn.onclick = () => {
                     clearInboxMessages();
-                    showToast('INBOX CLEARED');
+                    showToast('Inbox cleared');
                     render();
                 };
             }
@@ -241,7 +239,7 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                 <label class="field-lbl">Upload JSON File
                     <input id="adm-upload-file" type="file" accept="application/json" class="admin-input">
                 </label>
-                <textarea id="adm-import-txt" rows="5" placeholder="Or paste JSON here to import..." class="admin-input"></textarea>
+                <textarea id="adm-import-txt" rows="5" placeholder="Or paste JSON here..." class="admin-input"></textarea>
                 <button type="button" id="adm-import" class="btn-emerald-full">IMPORT PASTED JSON</button>
                 <button type="button" id="adm-reset" class="btn-danger-full">RESET TO DEFAULT</button>`;
 
@@ -253,7 +251,7 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                     } else {
                         throw new Error('fallback');
                     }
-                    showToast('PORTFOLIO JSON COPIED!', 'success');
+                    showToast('JSON copied!', 'success');
                 } catch (_) {
                     const ta = document.createElement('textarea');
                     ta.value = text;
@@ -261,7 +259,7 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                     ta.select();
                     document.execCommand('copy');
                     ta.remove();
-                    showToast('PORTFOLIO JSON COPIED!', 'success');
+                    showToast('JSON copied!', 'success');
                 }
             };
 
@@ -270,10 +268,10 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = 'vinay-3d-portfolio-data.json';
+                a.download = 'vinay-island-portfolio.json';
                 a.click();
                 URL.revokeObjectURL(url);
-                showToast('JSON DOWNLOADED!', 'success');
+                showToast('JSON downloaded!', 'success');
             };
 
             bodyEl.querySelector('#adm-upload-file').onchange = async (e) => {
@@ -282,9 +280,9 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                 try {
                     const text = await file.text();
                     commit(normalizePortfolioData(JSON.parse(text)), true);
-                    showToast('JSON FILE IMPORTED!', 'success');
+                    showToast('JSON imported!', 'success');
                 } catch (_) {
-                    showToast('INVALID JSON FILE', 'danger');
+                    showToast('Invalid JSON file', 'danger');
                 }
             };
 
@@ -292,15 +290,15 @@ export function createAdminPanel({ drawerEl, backdropEl, bodyEl, getData, setDat
                 try {
                     const parsed = JSON.parse(bodyEl.querySelector('#adm-import-txt').value);
                     commit(normalizePortfolioData(parsed), true);
-                    showToast('JSON IMPORTED!', 'success');
+                    showToast('JSON imported!', 'success');
                 } catch (_) {
-                    showToast('INVALID JSON FORMAT', 'danger');
+                    showToast('Invalid JSON format', 'danger');
                 }
             };
 
             bodyEl.querySelector('#adm-reset').onclick = () => {
                 commit(cloneDeep(DEFAULT_DATA), true);
-                showToast('RESET TO DEFAULT!');
+                showToast('Reset to defaults');
             };
         }
     }

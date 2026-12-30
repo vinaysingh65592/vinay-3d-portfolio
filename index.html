@@ -1,209 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lighting="day">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Vinay Singh — Interactive Open-World 3D Game Portfolio built with Three.js">
-    <title>VINAY SINGH | Open-World 3D Game Portfolio</title>
+    <meta name="description" content="Vinay Singh — Interactive Low-Poly 3D Driving Portfolio">
+    <title>VINAY SINGH | Interactive 3D Driving Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./src/styles.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
-    <canvas id="world-canvas" aria-label="Interactive 3D portfolio metropolis"></canvas>
-    <div class="scanlines"></div>
-    <div id="damage-vignette"></div>
-    <div id="edge-left-glow"></div>
-    <div id="edge-right-glow"></div>
+    <canvas id="world-canvas" aria-label="Interactive 3D driving portfolio island"></canvas>
 
-    <!-- Projected 3D Overlays -->
-    <div id="world-labels"></div>
-    <div id="enemy-bars-layer"></div>
-    <div id="float-popups-layer"></div>
-    <div id="threat-indicators"></div>
-
-    <!-- Dynamic Magnetic Crosshair -->
-    <div id="crosshair">
-        <svg viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r="13" fill="none" stroke="rgba(0,240,255,0.85)" stroke-width="1.6" stroke-dasharray="6 4"/>
-            <circle cx="20" cy="20" r="2.2" fill="#00f0ff"/>
-            <line x1="20" y1="2" x2="20" y2="8" stroke="rgba(0,240,255,0.9)" stroke-width="1.6"/>
-            <line x1="20" y1="32" x2="20" y2="38" stroke="rgba(0,240,255,0.9)" stroke-width="1.6"/>
-            <line x1="2" y1="20" x2="8" y2="20" stroke="rgba(0,240,255,0.9)" stroke-width="1.6"/>
-            <line x1="32" y1="20" x2="38" y2="20" stroke="rgba(0,240,255,0.9)" stroke-width="1.6"/>
-        </svg>
-    </div>
-    <div id="target-label"></div>
-
-    <!-- Top HUD -->
+    <!-- Minimal Playful Top HUD -->
     <header class="hud-top">
-        <div class="hud-glass hud-id">
-            <div class="pulse-dot"></div>
+        <div class="diorama-pill brand-card">
+            <div class="brand-dot"></div>
             <div>
-                <div class="hud-name-row">
+                <div class="brand-name">
                     <span id="hud-name">VINAY SINGH</span>
-                    <span id="hud-level-badge" class="badge badge-cyan">LVL 1</span>
-                    <span id="hud-champ-badge" class="badge badge-amber hidden">★ CHAMPION</span>
+                    <span id="hud-stars" class="star-pill">★ 0/6</span>
                 </div>
-                <div class="hud-substats">
-                    <span>SCORE: <strong id="hud-score" class="text-cyan">0</strong></span>
-                    <span>ENEMIES: <strong id="hud-enemies-left" class="text-rose">0</strong></span>
-                    <span>RATE: <strong id="hud-firerate" class="text-amber">1.0x</strong></span>
+                <div class="brand-meta">
+                    <span id="hud-zone">CENTER PLAZA</span>
+                    <span><strong id="hud-speed">0</strong> KM/H</span>
                 </div>
             </div>
         </div>
 
-        <div class="hud-glass hud-compass">
-            <div class="compass-row">
-                <span id="compass-left">NW</span>
-                <span id="compass-center" class="compass-center">N • 000°</span>
-                <span id="compass-right">NE</span>
-            </div>
-            <div class="compass-track">
-                <div id="compass-ticks" class="compass-ticks">
-                    <span>|</span><span>W</span><span>|</span><span>NW</span><span>|</span><span>N</span><span>|</span><span>NE</span><span>|</span><span>E</span><span>|</span><span>SE</span><span>|</span><span>S</span><span>|</span><span>SW</span><span>|</span>
-                </div>
-                <div class="compass-needle"></div>
-            </div>
-            <div id="hud-sector" class="hud-sector">SECTOR: CYBER METROPOLIS</div>
-        </div>
-
-        <div class="hud-actions">
-            <button id="btn-edge-look" type="button" class="hud-btn accent-cyan">EDGE LOOK: ON</button>
-            <button id="btn-look-mode" type="button" class="hud-btn accent-violet">LOOK: CURSOR</button>
-            <button id="btn-next-lvl" type="button" class="hud-btn accent-emerald">NEXT LVL</button>
-            <button id="btn-boss-wave" type="button" class="hud-btn accent-rose">BOSS</button>
-            <button id="btn-map-tp" type="button" class="hud-btn">MAP [M]</button>
-            <button id="btn-sfx" type="button" class="hud-btn accent-cyan">SFX: ON</button>
-            <button id="btn-admin" type="button" class="hud-btn accent-amber">ADMIN</button>
-        </div>
+        <nav class="top-actions" aria-label="Portfolio controls">
+            <button id="btn-map" type="button" class="pill-btn">MAP [M]</button>
+            <button id="btn-cam" type="button" class="pill-btn">CAM: ISO</button>
+            <button id="btn-light" type="button" class="pill-btn">DAY</button>
+            <button id="btn-quality" type="button" class="pill-btn">Q: HIGH</button>
+            <button id="btn-sfx" type="button" class="pill-btn">SFX: ON</button>
+            <button id="btn-reset-props" type="button" class="pill-btn">PROPS [X]</button>
+            <button id="btn-respawn" type="button" class="pill-btn">RESPAWN [R]</button>
+            <button id="btn-admin" type="button" class="pill-btn accent">ADMIN</button>
+        </nav>
     </header>
 
-    <!-- Bottom-Left Vitals -->
-    <div class="hud-bottom-left">
-        <div class="hud-glass vitals-card">
-            <div class="bar-head">
-                <span class="text-emerald">MECH HP</span>
-                <span id="hud-hp-text">500 / 500</span>
-            </div>
-            <div class="bar-track"><div id="hud-hp-bar" class="bar-fill bar-hp" style="width:100%"></div></div>
-
-            <div class="bar-head">
-                <span class="text-cyan">SHIELD (AUTO-REGEN)</span>
-                <span id="hud-shd-text">200 / 200</span>
-            </div>
-            <div class="bar-track sm"><div id="hud-shd-bar" class="bar-fill bar-shd" style="width:100%"></div></div>
-
-            <div class="nova-row">
-                <div class="nova-col">
-                    <div class="bar-head xs text-amber">
-                        <span>SPIN-UP</span>
-                        <span id="hud-spin-text">0%</span>
-                    </div>
-                    <div class="bar-track xs"><div id="hud-spin-bar" class="bar-fill bar-spin" style="width:0%"></div></div>
-                </div>
-                <button id="btn-nova" type="button" class="nova-btn">NOVA [Q]</button>
-            </div>
-        </div>
-
-        <div id="controls-hint" class="hud-glass controls-hint">
-            <strong class="text-cyan">MOVE:</strong> WASD + Shift Boost + Space Jump &nbsp;|&nbsp;
-            <strong class="text-cyan">LOOK:</strong> Edge-Pan, ←/→, J/L, Right-Drag, V, R (180°)<br>
-            <strong class="text-rose">FIRE:</strong> Click / Hold / F &nbsp;|&nbsp;
-            <strong class="text-emerald">DISTRICTS:</strong> Shoot, E, or Keys 1–6 &nbsp;|&nbsp;
-            <strong class="text-amber">HIDE:</strong> H
+    <!-- Bottom Trigger Prompt & Subtle Hint -->
+    <div class="hud-bottom">
+        <button id="zone-prompt" type="button" class="zone-prompt hidden">
+            PRESS [E] TO OPEN <span id="zone-prompt-name">DISTRICT</span>
+        </button>
+        <div class="diorama-pill key-hint">
+            <span><kbd>WASD</kbd> Drive</span>
+            <span><kbd>Shift</kbd> Boost</span>
+            <span><kbd>Space</kbd> Jump</span>
+            <span><kbd>H</kbd> Honk</span>
+            <span><kbd>1–5</kbd> Districts</span>
+            <span>Drag / Scroll Camera</span>
         </div>
     </div>
 
-    <!-- Mobile Virtual Movement Pad -->
-    <div id="mobile-joystick" class="mobile-joystick" aria-label="Movement joystick">
+    <div id="honk-bubble">HONK! 📣</div>
+
+    <!-- Mobile Touch Controls -->
+    <div id="mobile-joystick" class="mobile-joystick" aria-label="Drive joystick">
         <div id="mobile-joystick-knob" class="mobile-joystick-knob"></div>
     </div>
-
-    <!-- Nearby Landmark Interact Prompt -->
-    <div id="interact-prompt" class="interact-prompt hidden">
-        <button id="btn-interact-now" type="button" class="hud-glass interact-btn">
-            PRESS [E] TO INSPECT <span id="interact-name">LANDMARK</span>
-        </button>
+    <div class="mobile-actions">
+        <button id="btn-m-boost" type="button" class="mobile-act-btn boost">BOOST</button>
+        <button id="btn-m-jump" type="button" class="mobile-act-btn">JUMP</button>
+        <button id="btn-m-honk" type="button" class="mobile-act-btn">HONK</button>
     </div>
 
-    <!-- Bottom-Right Radar & Controls -->
-    <div class="hud-bottom-right">
-        <div class="hud-glass radar-card">
-            <canvas id="radar-canvas" width="136" height="136"></canvas>
-            <div class="radar-lbl">TACTICAL RADAR • FOV</div>
-        </div>
-
-        <div class="hud-glass rotate-bar">
-            <button id="btn-rot-left" type="button" class="rotate-btn">⟲ TURN L</button>
-            <button id="btn-rot-180" type="button" class="rotate-btn quick-180">180°</button>
-            <button id="btn-rot-right" type="button" class="rotate-btn">TURN R ⟳</button>
-        </div>
-
-        <button id="btn-mobile-fire" type="button" class="hud-glass mobile-fire-btn">HOLD FIRE</button>
-    </div>
-
-    <!-- Fast Travel Modal -->
+    <!-- Fast Travel Map Modal -->
     <div id="map-modal" class="modal-backdrop">
-        <div class="hud-glass modal-card">
+        <div class="modal-card">
             <div class="row-between">
-                <h2 class="modal-title text-cyan">FAST TRAVEL • CYBER METROPOLIS</h2>
-                <button id="close-map-modal" type="button" class="hud-btn">ESC</button>
+                <h2 class="modal-title">Explore the Island</h2>
+                <button id="close-map" type="button" class="pill-btn">ESC</button>
             </div>
-            <div id="map-tp-grid" class="map-grid"></div>
+            <div id="map-grid" class="map-grid"></div>
         </div>
     </div>
 
-    <!-- 3D Holographic Inspection Modal -->
+    <!-- District Inspection Modal -->
     <div id="inspect-modal" class="inspect-backdrop hidden">
-        <div class="hud-glass inspect-card">
+        <div class="inspect-card">
             <div class="modal-header">
                 <div>
-                    <div id="inspect-kicker" class="eyebrow">3D HOLOGRAPHIC INSPECTION</div>
-                    <h2 id="inspect-title" class="modal-title">LANDMARK</h2>
+                    <div id="inspect-kicker" class="eyebrow">ISLAND DISTRICT</div>
+                    <h2 id="inspect-title" class="modal-title">ABOUT</h2>
                 </div>
-                <button id="btn-back-world" type="button" class="hud-btn accent-cyan">← BACK [ESC]</button>
+                <button id="btn-close-inspect" type="button" class="pill-btn">← BACK [ESC]</button>
             </div>
             <div class="modal-body">
                 <div class="artifact-wrap">
                     <canvas id="artifact-canvas"></canvas>
-                    <div id="artifact-caption" class="artifact-caption">LIVE 3D HOLOGRAM</div>
+                    <div id="artifact-caption" class="artifact-caption">3D PREVIEW</div>
                 </div>
                 <div id="inspect-content" class="stack-list"></div>
             </div>
         </div>
     </div>
 
-    <!-- Game Over Overlay -->
-    <div id="gameover-overlay" class="modal-backdrop danger">
-        <div class="hud-glass modal-card center">
-            <div class="eyebrow" style="color:#fda4af">SYSTEM CRITICAL</div>
-            <h2 class="modal-title" style="font-size:26px;margin-bottom:8px">MECH DESTROYED</h2>
-            <p class="card-copy" style="margin-bottom:18px">Hull integrity hit 0 HP. Reboot to restore 500 HP &amp; 200 Shield and continue the wave.</p>
-            <button id="btn-reboot-mech" type="button" class="btn-primary">REBOOT MECH</button>
-        </div>
-    </div>
-
-    <!-- WebGL Fallback Overlay -->
+    <!-- WebGL Fallback -->
     <div id="webgl-error" class="modal-backdrop">
-        <div class="hud-glass modal-card center">
-            <div class="eyebrow amber">RENDERER UNAVAILABLE</div>
+        <div class="modal-card center">
+            <div class="eyebrow">RENDERER UNAVAILABLE</div>
             <h2 class="modal-title" style="margin-bottom:8px">3D Mode Couldn't Start</h2>
-            <p id="webgl-error-msg" class="card-copy">WebGL is unavailable or Three.js failed to load. You can still browse all portfolio data via the Admin panel.</p>
+            <p id="webgl-error-msg" class="card-copy">WebGL is unavailable or Three.js failed to load. You can still view or edit your data in the Admin panel.</p>
         </div>
     </div>
 
-    <!-- Admin Drawer -->
+    <!-- Live Admin CMS Drawer -->
     <div id="admin-backdrop" class="admin-backdrop hidden"></div>
-    <aside id="admin-drawer" class="hud-glass admin-drawer" aria-label="Portfolio Admin Panel">
+    <aside id="admin-drawer" class="admin-drawer" aria-label="Portfolio Admin Panel">
         <div class="modal-header">
             <div>
-                <div class="eyebrow amber">LIVE PORTFOLIO CMS</div>
+                <div class="eyebrow">LIVE PORTFOLIO CMS</div>
                 <h3 class="modal-title">Admin Panel</h3>
             </div>
-            <button id="close-admin" type="button" class="hud-btn">CLOSE</button>
+            <button id="close-admin" type="button" class="pill-btn">CLOSE</button>
         </div>
         <div class="admin-tabs">
             <button type="button" class="admin-tab active" data-tab="theme">THEME</button>
@@ -218,7 +132,7 @@
         <div id="admin-body" class="admin-body"></div>
     </aside>
 
-    <div id="toast" class="hud-glass toast" role="status" aria-live="polite">READY</div>
+    <div id="toast" class="toast" role="status" aria-live="polite">READY</div>
 
     <script type="module" src="./src/main.js"></script>
 </body>
